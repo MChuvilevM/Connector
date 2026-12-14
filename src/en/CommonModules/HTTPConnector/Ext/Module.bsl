@@ -1067,11 +1067,12 @@ Function CallHTTPMethod(Session, Method, URL, AdditionalParameters)
 		If Response.StatusCode <> HTTPStatusCodes.TemporaryRedirect_307
 			And Response.StatusCode <> HTTPStatusCodes.PermanentRedirect_308 Then
 			RemoveHeaders(PreparedRequest.Headers, "content-length,content-type,transfer-encoding");
-			NewHTTPRequest.Headers = PreparedRequest.Headers;
 		Else
 			SourceStream = PreparedRequest.HTTPRequest.GetBodyAsStream();
 			SourceStream.CopyTo(NewHTTPRequest.GetBodyAsStream());
 		EndIf;
+
+		NewHTTPRequest.Headers = PreparedRequest.Headers;
 		PreparedRequest.HTTPRequest = NewHTTPRequest;
 		RemoveHeaders(PreparedRequest.Headers, "cookies");
 
