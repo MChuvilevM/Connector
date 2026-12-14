@@ -310,7 +310,8 @@ Function NewParameters() Export
 	Parameters.Insert("Authentication", Undefined);
 	Parameters.Insert("Proxy", Undefined);
 	Parameters.Insert("RequestParameters", Undefined);
-	Parameters.Insert("VerifySSL", True);
+	// Undefined means inherit the default from the current session.
+	Parameters.Insert("VerifySSL", Undefined);
 	Parameters.Insert("ClientSSLCertificate", Undefined);
 	Parameters.Insert("Cookies", New Map);
 	Parameters.Insert("Timeout", TimeoutByDefault());
@@ -1133,7 +1134,8 @@ Function ConnectionSettings(Method, URL, AdditionalParameters)
 
 	AllowRedirect =
 		ValueByKey(AdditionalParameters, "AllowRedirect", Upper(Method) <> "HEAD");
-	VerifySSL = ValueByKey(AdditionalParameters, "VerifySSL", True);
+	VerifySSLFromAdditionalParameters = ValueByKey(AdditionalParameters, "VerifySSL");
+	VerifySSL = SelectValue(VerifySSLFromAdditionalParameters, Session, "VerifySSL", True);
 	ClientSSLCertificate = ValueByKey(AdditionalParameters, "ClientSSLCertificate");
 	Proxy = ValueByKey(AdditionalParameters, "Proxy", ProxyByDefault(URL));
 	MaximumNumberOfRetries = ValueByKey(AdditionalParameters, "MaximumNumberOfRetries", 0);

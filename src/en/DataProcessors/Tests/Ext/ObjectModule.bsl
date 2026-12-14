@@ -60,6 +60,7 @@ Function TestsList() Export
 	Tests.Add("Test_RedirectWithURLDefining");
 	Tests.Add("Test_Error404");
 	Tests.Add("Test_WorkingWithSessions");
+	Tests.Add("Test_SSLVerificationParameters");
 	Tests.Add("Test_Options");
 	Tests.Add("Test_Head");
 	Tests.Add("Test_Delete");
@@ -716,6 +717,26 @@ Procedure Test_WorkingWithSessions() Export
 	
 	AssertEquals(Result["cookies"]["key"], "value"); 
 	
+EndProcedure
+
+Procedure Test_SSLVerificationParameters() Export
+
+	URL = "https://self-signed.badssl.com/";
+
+	AdditionalParameters = HTTPConnector.NewParameters();
+	Session = HTTPConnector.NewSession();
+	Session.VerifySSL = False;
+
+	Response = HTTPConnector.Get(URL, Undefined, AdditionalParameters, Session);
+	AssertEquals(Response.StatusCode, 200);
+
+	AdditionalParameters.VerifySSL = False;
+	Session = HTTPConnector.NewSession();
+	Session.VerifySSL = True;
+
+	Response = HTTPConnector.Get(URL, Undefined, AdditionalParameters, Session);
+	AssertEquals(Response.StatusCode, 200);
+
 EndProcedure
 
 Procedure Test_ReceivingReleasesListFrom1CSite() Export
