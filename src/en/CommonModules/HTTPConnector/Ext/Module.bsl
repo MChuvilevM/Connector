@@ -1135,7 +1135,10 @@ Function ConnectionSettings(Method, URL, AdditionalParameters)
 		ValueByKey(AdditionalParameters, "AllowRedirect", Upper(Method) <> "HEAD");
 	VerifySSL = ValueByKey(AdditionalParameters, "VerifySSL", True);
 	ClientSSLCertificate = ValueByKey(AdditionalParameters, "ClientSSLCertificate");
-	Proxy = ValueByKey(AdditionalParameters, "Proxy", ProxyByDefault(URL));
+	Proxy = ValueByKey(AdditionalParameters, "Proxy");
+	If Proxy = Undefined Then
+		Proxy = ProxyByDefault(URL);
+	EndIf;
 	MaximumNumberOfRetries = ValueByKey(AdditionalParameters, "MaximumNumberOfRetries", 0);
 	ToRetryForStatusesCodes =
 		ValueByKey(AdditionalParameters, "ToRetryForStatusesCodes", Undefined);
