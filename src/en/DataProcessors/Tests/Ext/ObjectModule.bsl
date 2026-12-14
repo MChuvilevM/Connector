@@ -50,6 +50,7 @@ Function TestsList() Export
 	Tests.Add("Test_GetJson");
 	Tests.Add("Test_PostJson");
 	Tests.Add("Test_PostAndRedirect");
+	Tests.Add("Test_PostRedirect301ChangesMethodAndPreservesCustomHeaders");
 	Tests.Add("Test_GetJsonStructure");
 	Tests.Add("Test_PutJson");
 	Tests.Add("Test_DeleteJson");
@@ -625,6 +626,21 @@ Procedure Test_PostAndRedirect() Export
 	Response = HTTPConnector.Post("https://httpbingo.org/redirect-to?url=https%3A%2F%2Fya.ru&status_code=301");
 	AssertEquals(Response.StatusCode, 403);
 	
+EndProcedure
+
+Procedure Test_PostRedirect301ChangesMethodAndPreservesCustomHeaders() Export
+
+	Headers = New Map;
+	Headers.Insert("X-Test-Redirect", "headers-preserved");
+	AdditionalParameters = New Structure("Headers", Headers);
+	Data = New Structure("payload", "request body");
+	URL = "https://httpbingo.org/redirect-to?url=https%3A%2F%2Fhttpbingo.org%2Fanything&status_code=301";
+
+	Result = HTTPConnector.PostJson(URL, Data, AdditionalParameters);
+
+	AssertEquals(Result["method"], "GET");
+	AssertEquals(Result["headers"]["X-Test-Redirect"], "headers-preserved");
+
 EndProcedure
 
 Procedure Test_PutJson() Export

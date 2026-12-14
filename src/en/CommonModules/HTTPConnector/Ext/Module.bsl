@@ -1765,6 +1765,11 @@ Procedure OverrideMethod(PreparedRequest, Response)
 		Method = "GET";
 	EndIf;
 
+	// Browser behavior: POST is converted to GET after a 301 response.
+	If Response.StatusCode = HTTPStatusCodes.MovedPermanently_301 And Upper(Method) = "POST" Then
+		Method = "GET";
+	EndIf;
+
 	// Поведение браузеров
 	If Response.StatusCode = HTTPStatusCodes.MovedTemporarily_302 And Method <> "HEAD" Then
 		Method = "GET";
