@@ -52,6 +52,7 @@ Function TestsList() Export
 	Tests.Add("Test_PostAndRedirect");
 	Tests.Add("Test_PostRedirect307PreservesHeadersAndBody");
 	Tests.Add("Test_PostRedirect308PreservesHeadersAndBody");
+	Tests.Add("Test_PostRedirectToAnotherOriginDoesNotForwardAuthorization");
 	Tests.Add("Test_GetJsonStructure");
 	Tests.Add("Test_PutJson");
 	Tests.Add("Test_DeleteJson");
@@ -641,6 +642,24 @@ Procedure Test_PostRedirect307PreservesHeadersAndBody() Export
 
 	AssertEquals(Result["method"], "POST");
 	AssertEquals(Result["headers"]["X-Test-Redirect"], "headers-preserved");
+	AssertEquals(Result["json"]["payload"], "request body");
+
+EndProcedure
+
+Procedure Test_PostRedirectToAnotherOriginDoesNotForwardAuthorization() Export
+
+	Data = New Structure("payload", "request body");
+	Headers = New Map;
+	Headers.Insert("X-Test-Redirect", "headers-preserved");
+	Headers.Insert("Authorization", "Bearer redirect-secret");
+	AdditionalParameters = New Structure("Headers", Headers);
+
+	URL = "https://httpbingo.org/redirect-to?url=https%3A%2F%2Fhttpbin.org%2Fanything&status_code=307";
+	Result = HTTPConnector.PostJson(URL, Data, AdditionalParameters);
+
+	AssertEquals(Result["method"], "POST");
+	AssertEquals(Result["headers"]["X-Test-Redirect"], "headers-preserved");
+	AssertEquals(Result["headers"]["Authorization"], Undefined);
 	AssertEquals(Result["json"]["payload"], "request body");
 
 EndProcedure
