@@ -652,6 +652,7 @@ Procedure Test_PostRedirectToAnotherOriginDoesNotForwardAuthorization() Export
 	Headers = New Map;
 	Headers.Insert("X-Test-Redirect", "headers-preserved");
 	Headers.Insert("Authorization", "Bearer redirect-secret");
+	Headers.Insert("Cookie", "session=redirect-secret");
 	AdditionalParameters = New Structure("Headers", Headers);
 
 	URL = "https://httpbingo.org/redirect-to?url=https%3A%2F%2Fhttpbin.org%2Fanything&status_code=307";
