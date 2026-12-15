@@ -661,6 +661,7 @@ Procedure Test_PostRedirectToAnotherOriginDoesNotForwardAuthorization() Export
 	AssertEquals(Result["method"], "POST");
 	AssertEquals(Result["headers"]["X-Test-Redirect"], "headers-preserved");
 	AssertEquals(Result["headers"]["Authorization"], Undefined);
+	AssertEquals(Result["headers"]["Cookie"], Undefined);
 	AssertEquals(Result["json"]["payload"], "request body");
 
 EndProcedure
