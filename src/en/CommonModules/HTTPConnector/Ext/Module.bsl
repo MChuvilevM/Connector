@@ -747,9 +747,15 @@ EndFunction
 //     * JSONDateFormat - JSONDateFormat - Specifies a deserialization format of dates of the JSON objects.
 //
 // Returns:
-//   Arbitrary - deserialized value from JSON.
+//   Arbitrary - deserialized value from JSON; Undefined if the string or binary data is empty.
 //
 Function JsonToObject(Json, Encoding = "utf-8", ConversionParameters = Undefined) Export
+
+	If TypeOf(Json) = Type("BinaryData") And Json.Size() = 0 Then
+		Return Undefined;
+	ElsIf TypeOf(Json) = Type("String") And StrLen(Json) = 0 Then
+		Return Undefined;
+	EndIf;
 
 	JSONConversionParameters = SupplementJSONConversionParameters(ConversionParameters);
 
