@@ -737,6 +737,18 @@ Procedure Test_SSLVerificationParameters() Export
 	Response = HTTPConnector.Get(URL, Undefined, AdditionalParameters, Session);
 	AssertEquals(Response.StatusCode, 200);
 
+	AdditionalParameters.VerifySSL = True;
+	Session = HTTPConnector.NewSession();
+	Session.VerifySSL = False;
+
+	SSLVerificationFailed = False;
+	Try
+		HTTPConnector.Get(URL, Undefined, AdditionalParameters, Session);
+	Except
+		SSLVerificationFailed = True;
+	EndTry;
+	AssertEquals(SSLVerificationFailed, True);
+
 EndProcedure
 
 Procedure Test_ReceivingReleasesListFrom1CSite() Export
