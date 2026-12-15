@@ -76,6 +76,7 @@ Function TestsList() Export
 	Tests.Add("Test_ComplexRequestParameters");
 	Tests.Add("Test_RequestParametersSpecialSymbols");
 	Tests.Add("Test_PostEmptyJson");
+	Tests.Add("Test_EmptyJSONResponse");
 	If TestAuthentificationAWS4_HMAC_SHA256 Then
 		Tests.Add("Тест_AuthentificationAWS4_HMAC_SHA256");
 	EndIf;
@@ -1027,6 +1028,17 @@ Procedure Test_PostEmptyJson() Export
 	AssertEquals(Result["url"], "https://httpbin.org/post");
 	AssertEquals(TypeOf(Result["json"]), Type("Map"));
 	
+EndProcedure
+
+Procedure Test_EmptyJSONResponse() Export
+
+	Result = HTTPConnector.GetJson("https://httpbin.org/status/204");
+	AssertEquals(Result, Undefined);
+
+	AssertEquals(HTTPConnector.JsonToObject(""), Undefined);
+	EmptyData = GetBinaryDataFromString("", TextEncoding.UTF8, False);
+	AssertEquals(HTTPConnector.JsonToObject(EmptyData), Undefined);
+
 EndProcedure
 
 Procedure Тест_AuthentificationAWS4_HMAC_SHA256() Export
