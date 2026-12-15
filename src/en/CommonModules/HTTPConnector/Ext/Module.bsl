@@ -1061,7 +1061,7 @@ Function CallHTTPMethod(Session, Method, URL, AdditionalParameters)
 		NewURL = NewURLOnRedirect(Response);
 
 		If Not IsSameOriginURL(PreparedRequest.URL, NewURL) Then
-			RemoveHeaders(PreparedRequest.Headers, "authorization,proxy-authorization");
+			RemoveHeaders(PreparedRequest.Headers, "authorization,proxy-authorization,cookie,cookie2");
 			PreparedRequest.Authentication = Undefined;
 		EndIf;
 
