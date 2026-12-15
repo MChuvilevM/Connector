@@ -1039,6 +1039,14 @@ Procedure Test_EmptyJSONResponse() Export
 	EmptyData = GetBinaryDataFromString("", TextEncoding.UTF8, False);
 	AssertEquals(HTTPConnector.JsonToObject(EmptyData), Undefined);
 
+	ErrorOnInvalidJSON = False;
+	Try
+		HTTPConnector.JsonToObject("{");
+	Except
+		ErrorOnInvalidJSON = True;
+	EndTry;
+	AssertEquals(ErrorOnInvalidJSON, True);
+
 EndProcedure
 
 Procedure Тест_AuthentificationAWS4_HMAC_SHA256() Export
