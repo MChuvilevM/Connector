@@ -1060,6 +1060,11 @@ Function CallHTTPMethod(Session, Method, URL, AdditionalParameters)
 
 		NewURL = NewURLOnRedirect(Response);
 
+		If Not IsSameOriginURL(PreparedRequest.URL, NewURL) Then
+			RemoveHeaders(PreparedRequest.Headers, "authorization,proxy-authorization");
+			PreparedRequest.Authentication = Undefined;
+		EndIf;
+
 		PreparedRequest.URL = EncodeString(NewURL, StringEncodingMethod.URLInURLEncoding);
 		NewHTTPRequest = New HTTPRequest(AssembleResourceAddress(ParseURL(NewURL), Undefined));
 		OverrideMethod(PreparedRequest, Response);
@@ -1112,6 +1117,35 @@ Function NewURLOnRedirect(Response)
 	EndIf;
 
 	Return NewURL;
+
+EndFunction
+
+Function IsSameOriginURL(SourceURL, TargetURL)
+
+	SourceOrigin = ParseURL(SourceURL);
+	TargetOrigin = ParseURL(TargetURL);
+
+	SourcePort = SourceOrigin.Port;
+	If SourcePort = 0 Then
+		If Lower(SourceOrigin.Scheme) = "https" Then
+			SourcePort = 443;
+		Else
+			SourcePort = 80;
+		EndIf;
+	EndIf;
+
+	TargetPort = TargetOrigin.Port;
+	If TargetPort = 0 Then
+		If Lower(TargetOrigin.Scheme) = "https" Then
+			TargetPort = 443;
+		Else
+			TargetPort = 80;
+		EndIf;
+	EndIf;
+
+	Return Lower(SourceOrigin.Scheme) = Lower(TargetOrigin.Scheme)
+		And Lower(SourceOrigin.Host) = Lower(TargetOrigin.Host)
+		And SourcePort = TargetPort;
 
 EndFunction
 
