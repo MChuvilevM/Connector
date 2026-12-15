@@ -689,6 +689,7 @@
 	Заголовки = Новый Соответствие;
 	Заголовки.Вставить("X-Test-Redirect", "headers-preserved");
 	Заголовки.Вставить("Authorization", "Bearer redirect-secret");
+	Заголовки.Вставить("Cookie", "session=redirect-secret");
 	ДополнительныеПараметры = Новый Структура("Заголовки", Заголовки);
 
 	URL = "https://httpbingo.org/redirect-to?url=https%3A%2F%2Fhttpbin.org%2Fanything&status_code=307";
